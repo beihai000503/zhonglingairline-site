@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>李頲 · 个人主页</title>
+<meta name="description" content="李頲的个人主页：在南京读技校、学计算机的高二学生，喜欢航空、航天、铁路、大模型和安卓刷机，记录兴趣方向、在编项目、学习进度与联系方式。" />
+<meta name="theme-color" content="#F3F3F3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23005FB8'/%3E%3Ccircle cx='16' cy='12' r='5' fill='white'/%3E%3Cpath d='M6 29c0-6 4.5-9 10-9s10 3 10 9' fill='white'/%3E%3C/svg%3E" />
+<script>
+/* 语言检测必须早于首次绘制，避免中文内容闪一下 */
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('personal-site-lang'); } catch (e) {}
+  var raw = saved
+    || (navigator.languages && navigator.languages[0])
+    || navigator.language
+    || 'en';
+  var tag = String(raw).toLowerCase();
+  var lang;
+  if (tag.indexOf('zh') === 0) {
+    lang = /(hant|tw|hk|mo)/.test(tag) ? 'zh-TW' : 'zh-CN';
+  } else if (tag.indexOf('ja') === 0) {
+    lang = 'ja';
+  } else {
+    lang = 'en';
+  }
+  var root = document.documentElement;
+  root.setAttribute('data-lang', lang);
+  root.setAttribute('lang', lang === 'zh-TW' ? 'zh-Hant' : lang);
+  if (lang !== 'zh-CN') root.className += ' i18n-wait';
+  window.__initialLang = lang;
+  /* 兜底：脚本失败时 1.5s 后也要把内容放出来 */
+  setTimeout(function () {
+    root.className = root.className.replace(/\s*i18n-wait/g, '');
+  }, 1500);
+})();
+</script>
+<noscript><style>html.i18n-wait body{visibility:visible}</style></noscript>
+<script>
+/* 移动端默认停在首页：不继承上一次的锚点与滚动位置 */
+(function () {
+  if (!window.matchMedia('(max-width: 860px)').matches) return;
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="styles.css" />
+<script src="i18n.js"></script>
+</head>
+<body>
+<div class="wallpaper" aria-hidden="true"></div>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4.2 3.4-6.5 7.5-6.5s7.5 2.3 7.5 6.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 20V10M10.5 20V4.5M16.5 20v-7M21 20H3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5A1.5 1.5 0 0 0 14 4H6a2 2 0 0 0-2 2v8c0 .8.7 1.5 1.5 1.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2.5 2.5 0 0 1 2 1 2.5 2.5 0 0 1 2-1h4.5A1.5 1.5 0 0 1 20 5.5V18a1 1 0 0 1-1 1h-5a2 2 0 0 0-2 1 2 2 0 0 0-2-1H5a1 1 0 0 1-1-1z"/><path d="M12 5v15"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4L4.5 10.8 10.2 9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.5.9 1.5 2v5l7 2.1v2.1l-7-1.9v4.4l2.4 1.7v1.6L12 18.6l-3.9.9v-1.6l2.4-1.7v-4.4l-7 1.9v-2.1l7-2.1v-5c0-1.1.6-2 1.5-2z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M8 3.5h8M5 10h14M9 20l-1.5 2M15 20l1.5 2"/><circle cx="9" cy="13.5" r=".9" fill="currentColor"/><circle cx="15" cy="13.5" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.3 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.3-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19.5c-4 1.2-4-2-5.5-2.5m11 5v-3.4a3 3 0 0 0-.9-2.4c3-.3 5.4-1.5 5.4-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C5.5 3.5 4.4 3.8 4.4 3.8a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 3 10.2c0 4.5 2.4 5.7 5.4 6a3 3 0 0 0-.9 2.4V22"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3.2 1.8 5 4.9 5 8.3 0 2-.6 3.7-1.6 5.2l-1.9 2.8h-3l-1.9-2.8A9.4 9.4 0 0 1 7 11.3C7 7.9 8.8 4.8 12 3z"/><circle cx="12" cy="10" r="1.8"/><path d="M9.5 14.5 6.5 20l3-1M14.5 14.5 17.5 20l-3-1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10 5h4M10.5 18.5h3"/></symbol>
+  <symbol id="i-coolapk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="11" r="1.5" fill="currentColor"/><circle cx="15" cy="11" r="1.5" fill="currentColor"/><path d="M8 15.5c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M12 3v-2M7 4.5 5.5 2.5M17 4.5 18.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-qq" viewBox="0 0 24 24"><path d="M12 3c3.6 0 5.8 2.5 5.8 5.6 0 .7-.1 1.3-.3 1.9.8.4 1.6 1 2.1 1.7.8 1.1.7 2.5-.2 3.2l-1.1.9c-.4 1.3-.9 2.3-1.6 3 .5.1 1 .4 1.2.8.3.6 0 1.3-.7 1.5-1.4.3-3.4.4-5.2.4s-3.8-.1-5.2-.4c-.7-.2-1-1-.7-1.5.2-.4.7-.7 1.2-.8-.7-.7-1.2-1.7-1.6-3L4.6 14.4c-.9-.7-1-2.1-.2-3.2.5-.7 1.3-1.3 2.1-1.7-.2-.6-.3-1.2-.3-1.9C6.2 5.5 8.4 3 12 3z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="titlebar">
+    <div class="titlebar__left">
+      <span class="app-mark"><svg class="icon"><use href="#i-person"/></svg></span>
+      <span class="app-title" data-i18n="app.title">李頲 · 个人主页</span>
+    </div>
+    <div class="titlebar__right">
+      <span class="status"><span class="status__dot"></span><span class="status__text" data-i18n="app.status">在线</span></span>
+      <div class="lang">
+        <button class="icon-btn lang__btn" id="langToggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言" data-i18n-aria-label="lang.toggle" title="切换语言" data-i18n-title="lang.toggle">
+          <svg class="icon"><use href="#i-globe"/></svg>
+          <span class="lang__code" id="langCode">中</span>
+        </button>
+        <div class="lang__menu" id="langMenu" role="listbox" aria-label="语言" data-i18n-aria-label="lang.menu" hidden>
+          <button class="lang__opt" type="button" role="option" data-lang="zh-CN" aria-selected="true">简体中文</button>
+          <button class="lang__opt" type="button" role="option" data-lang="zh-TW" aria-selected="false">繁體中文</button>
+          <button class="lang__opt" type="button" role="option" data-lang="en" aria-selected="false">English</button>
+          <button class="lang__opt" type="button" role="option" data-lang="ja" aria-selected="false">日本語</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色 / 浅色外观" title="切换外观" data-i18n-aria-label="nav.theme" data-i18n-title="nav.theme">
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="navview">
+      <nav class="nav" aria-label="主导航">
+        <a class="nav__item is-active" href="#home" data-target="home">
+          <span class="nav__pill"></span>
+          <svg class="icon"><use href="#i-home"/></svg>
+          <span class="nav__label" data-i18n="nav.home">首页</span>
+        </a>
+        <a class="nav__item" href="#about" data-target="about">
+          <span class="nav__pill"></span>
+          <svg class="icon"><use href="#i-person"/></svg>
+          <span class="nav__label" data-i18n="nav.about">关于我</span>
+        </a>
+        <a class="nav__item" href="#works" data-target="works">
+          <span class="nav__pill"></span>
+          <svg class="icon"><use href="#i-folder"/></svg>
+          <span class="nav__label" data-i18n="nav.works">兴趣方向</span>
+        </a>
+        <a class="nav__item" href="#skills" data-target="skills">
+          <span class="nav__pill"></span>
+          <svg class="icon"><use href="#i-chart"/></svg>
+          <span class="nav__label" data-i18n="nav.skills">现在在学</span>
+        </a>
+        <a class="nav__item" href="#contact" data-target="contact">
+          <span class="nav__pill"></span>
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <span class="nav__label" data-i18n="nav.contact">联系我</span>
+        </a>
+      </nav>
+      <div class="nav__footer">
+        <img class="avatar avatar--sm" src="assets/avatar-320.webp" alt="李頲头像" data-i18n-alt="alt.avatar" width="320" height="320" />
+        <div class="nav__user">
+          <strong data-i18n="hero.name">李頲</strong>
+          <span data-i18n="nav.user.role">技校高二 · 计算机</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content" id="main">
+      <section class="section" id="home">
+        <div class="card hero reveal">
+          <div class="hero__main">
+            <picture class="avatar-pic">
+              <source srcset="assets/avatar-320.webp" type="image/webp" />
+              <img class="avatar avatar--lg" src="assets/avatar-320.png" alt="李頲头像" data-i18n-alt="alt.avatar" width="320" height="320" />
+            </picture>
+            <div class="hero__intro">
+              <p class="eyebrow" data-i18n="hero.eyebrow">你好，我是</p>
+              <h1 data-i18n="hero.name">李頲</h1>
+              <p class="hero__role" data-i18n="hero.role">计算机专业 · 技校高二 · 南京</p>
+              <p class="hero__lead" data-i18n="hero.lead">09 年生，在南京读技校，学的是计算机。喜欢航空、航天、铁路、大模型和安卓刷机，正在把兴趣一点点做成项目。</p>
+              <div class="chips">
+                <span class="chip" data-i18n="chip.aviation">航空</span>
+                <span class="chip" data-i18n="chip.space">航天</span>
+                <span class="chip" data-i18n="chip.rail">铁路</span>
+                <span class="chip" data-i18n="chip.llm">大模型</span>
+                <span class="chip" data-i18n="chip.android">安卓</span>
+              </div>
+              <div class="hero__actions">
+                <a class="btn btn--accent" href="#works">
+                  <span data-i18n="hero.cta.works">看看我在做什么</span>
+                  <svg class="icon"><use href="#i-arrow"/></svg>
+                </a>
+                <a class="btn" href="#contact" data-i18n="hero.cta.contact">联系我</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero__meta">
+            <div class="meta-item">
+              <svg class="icon"><use href="#i-pin"/></svg>
+              <span data-i18n="hero.meta.location">中国 · 南京</span>
+            </div>
+            <div class="meta-item">
+              <svg class="icon"><use href="#i-book"/></svg>
+              <span data-i18n="hero.meta.birth">2009 年生 · 高二</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="card stat reveal">
+            <span class="stat__value">2009</span>
+            <span class="stat__label" data-i18n="stat.label.born">出生年份</span>
+          </div>
+          <div class="card stat reveal">
+            <span class="stat__value" data-i18n="stat.value.grade">高二</span>
+            <span class="stat__label" data-i18n="stat.label.grade">当前年级</span>
+          </div>
+          <div class="card stat reveal">
+            <span class="stat__value">5</span>
+            <span class="stat__label" data-i18n="stat.label.interests">兴趣方向</span>
+          </div>
+          <div class="card stat reveal">
+            <span class="stat__value" data-i18n="stat.value.major">计算机</span>
+            <span class="stat__label" data-i18n="stat.label.major">所学专业</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section__head reveal">
+          <h2 data-i18n="about.title">关于我</h2>
+          <p data-i18n="about.sub">一点背景，一点日常。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card--pad reveal">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-spark"/></svg>
+              <span data-i18n="about.story.title">我的故事</span>
+            </h3>
+            <p class="muted" data-i18n="about.story.p1">我在南京读技校，学的是计算机专业，现在高二。平时最喜欢研究飞机、火箭和火车，会看航线图、时刻表，也会把有意思的车次记下来。</p>
+            <p class="muted" data-i18n="about.story.p2">接触大模型之后，我发现它能帮忙查资料、写小工具，现在正在编一个叫「数字生命平台」的项目；也喜欢折腾安卓刷机，比如给骁龙 835 这类老机型续上新系统。</p>
+          </div>
+          <div class="card card--pad reveal">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-target"/></svg>
+              <span data-i18n="about.now.title">最近在琢磨</span>
+            </h3>
+            <ul class="list">
+              <li>
+                <span class="dot"></span>
+                <div><strong data-i18n="about.list.1.t">计算机基础</strong><span data-i18n="about.list.1.d">课程学习 · 动手练习 · 打牢底子</span></div>
+              </li>
+              <li>
+                <span class="dot"></span>
+                <div><strong data-i18n="about.list.2.t">网页制作</strong><span data-i18n="about.list.2.d">HTML · CSS · JavaScript</span></div>
+              </li>
+              <li>
+                <span class="dot"></span>
+                <div><strong data-i18n="about.list.3.t">大模型应用</strong><span data-i18n="about.list.3.d">提示词 · 整理资料 · 写小工具</span></div>
+              </li>
+              <li>
+                <span class="dot"></span>
+                <div><strong data-i18n="about.list.4.t">安卓刷机</strong><span data-i18n="about.list.4.d">系统移植 · 老机型适配 · 骁龙 835</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="infobar reveal" role="note">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <p><strong data-i18n="about.note.lead">这个网站：</strong><span data-i18n="about.note.body">刚刚上线，内容会继续补充，欢迎一起聊航空、航天、铁路、大模型和安卓。</span></p>
+        </div>
+      </section>
+
+      <section class="section" id="works">
+        <div class="section__head reveal">
+          <h2 data-i18n="works.title">兴趣方向</h2>
+          <p data-i18n="works.sub">航空、航天、铁路、大模型、安卓——最想深挖的五件事。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card project reveal">
+            <span class="project__badge project__badge--blue" aria-hidden="true">
+              <svg class="icon"><use href="#i-plane"/></svg>
+            </span>
+            <h3 data-i18n="work.aviation.title">航空</h3>
+            <p class="muted" data-i18n="work.aviation.desc">喜欢看机型、航线和机场怎么运转。最爱的制造商是空客，最爱的飞机是协和式——那对三角翼到现在都不过时。</p>
+            <div class="tags">
+              <span class="chip chip--sm" data-i18n="work.aviation.tag1">空客</span>
+              <span class="chip chip--sm" data-i18n="work.aviation.tag2">协和式</span>
+              <span class="chip chip--sm" data-i18n="work.aviation.tag3">航线</span>
+            </div>
+            <a class="link" href="#contact"><span data-i18n="work.link">一起聊聊</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <span class="project__badge project__badge--violet" aria-hidden="true">
+              <svg class="icon"><use href="#i-rocket"/></svg>
+            </span>
+            <h3 data-i18n="work.space.title">航天</h3>
+            <p class="muted" data-i18n="work.space.desc">关注 SpaceX 和星舰的每一次试飞，喜欢看火箭从图纸变成能重复使用的机器。最爱的航天企业和火箭，都是它们。</p>
+            <div class="tags">
+              <span class="chip chip--sm">SpaceX</span>
+              <span class="chip chip--sm" data-i18n="work.space.tag2">星舰</span>
+              <span class="chip chip--sm" data-i18n="work.space.tag3">可回收</span>
+            </div>
+            <a class="link" href="#contact"><span data-i18n="work.link">一起聊聊</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <span class="project__badge project__badge--teal" aria-hidden="true">
+              <svg class="icon"><use href="#i-train"/></svg>
+            </span>
+            <h3 data-i18n="work.rail.title">铁路</h3>
+            <p class="muted" data-i18n="work.rail.desc">对车次、线路和时刻表很着迷。希望把常坐的线路做成清晰的时间轴和站点图，顺便记住每个站的站台。</p>
+            <div class="tags">
+              <span class="chip chip--sm" data-i18n="work.rail.tag1">车次</span>
+              <span class="chip chip--sm" data-i18n="work.rail.tag2">线路</span>
+              <span class="chip chip--sm" data-i18n="work.rail.tag3">时刻表</span>
+            </div>
+            <a class="link" href="#contact"><span data-i18n="work.link">一起聊聊</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <span class="project__badge project__badge--blue" aria-hidden="true">
+              <svg class="icon"><use href="#i-spark"/></svg>
+            </span>
+            <h3 data-i18n="work.llm.title">大模型</h3>
+            <p class="muted" data-i18n="work.llm.desc">喜欢它的类数字孪生能力，也在琢磨怎么把问题问得更好。正在编的项目「数字生命平台」，就是从这里长出来的。</p>
+            <div class="tags">
+              <span class="chip chip--sm" data-i18n="work.llm.tag1">数字孪生</span>
+              <span class="chip chip--sm" data-i18n="work.llm.tag2">提示词</span>
+              <span class="chip chip--sm">AI</span>
+            </div>
+            <a class="link" href="#contact"><span data-i18n="work.link">一起聊聊</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <span class="project__badge project__badge--amber" aria-hidden="true">
+              <svg class="icon"><use href="#i-phone"/></svg>
+            </span>
+            <h3 data-i18n="work.android.title">安卓</h3>
+            <p class="muted" data-i18n="work.android.desc">偏软件层，喜欢刷机和系统移植。想借助模型给骁龙 835 这类老机型强兼安卓 17，让老机器再多活几年。</p>
+            <div class="tags">
+              <span class="chip chip--sm" data-i18n="work.android.tag1">刷机</span>
+              <span class="chip chip--sm" data-i18n="work.android.tag2">系统移植</span>
+              <span class="chip chip--sm" data-i18n="work.android.tag3">骁龙 835</span>
+            </div>
+            <a class="link" href="#contact"><span data-i18n="work.link">一起聊聊</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <span class="project__badge project__badge--rose" aria-hidden="true">
+              <svg class="icon"><use href="#i-person"/></svg>
+            </span>
+            <h3 data-i18n="work.digital.title">数字生命平台</h3>
+            <p class="muted" data-i18n="work.digital.desc">目前在编的项目，围绕大模型与类数字孪生做探索，想做一个能持续跑下去的数字生命体。</p>
+            <div class="tags">
+              <span class="chip chip--sm" data-i18n="work.digital.tag1">在编项目</span>
+              <span class="chip chip--sm" data-i18n="work.digital.tag2">大模型</span>
+              <span class="chip chip--sm" data-i18n="work.digital.tag3">数字孪生</span>
+            </div>
+            <a class="link" href="#contact"><span data-i18n="work.link">一起聊聊</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <span class="project__badge project__badge--teal" aria-hidden="true">
+              <svg class="icon"><use href="#i-code"/></svg>
+            </span>
+            <h3>better-bootlog</h3>
+            <p class="muted" data-i18n="work.bootlog.desc">自己写的 KernelSU 模块：把每次开机的时间、解锁耗时和各启动阶段整理成一份看得懂的日志，还带一个可切换 Material 3 的 WebUI 看板。</p>
+            <div class="tags">
+              <span class="chip chip--sm">KernelSU</span>
+              <span class="chip chip--sm">Android 13–17</span>
+              <span class="chip chip--sm">JavaScript</span>
+            </div>
+            <a class="link" href="https://github.com/beihai000503/better-bootlog" target="_blank" rel="noopener"><span data-i18n="work.link.github">去 GitHub 看看</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <div class="card card--pad fav reveal">
+          <h3 class="card__title">
+            <svg class="icon"><use href="#i-spark"/></svg>
+            <span data-i18n="fav.title">最喜欢的</span>
+          </h3>
+          <div class="fav-grid">
+            <div class="fav-item">
+              <span class="fav-label" data-i18n="fav.make">飞机制造商</span>
+              <strong data-i18n="fav.make.value">空客</strong>
+            </div>
+            <div class="fav-item">
+              <span class="fav-label" data-i18n="fav.plane">飞机</span>
+              <strong data-i18n="fav.plane.value">协和式</strong>
+            </div>
+            <div class="fav-item">
+              <span class="fav-label" data-i18n="fav.agency">航天企业</span>
+              <strong>SpaceX</strong>
+            </div>
+            <div class="fav-item">
+              <span class="fav-label" data-i18n="fav.rocket">火箭</span>
+              <strong data-i18n="fav.rocket.value">星舰</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section__head reveal">
+          <h2 data-i18n="skills.title">现在在学</h2>
+          <p data-i18n="skills.sub">按自己的节奏，一点点往前。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card--pad reveal">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-code"/></svg>
+              <span data-i18n="skill.code.title">编程基础</span>
+            </h3>
+            <p class="muted" data-i18n="skill.code.desc">跟着课程学计算机基础，练习写小程序和作业题，先把语法和逻辑练熟。</p>
+            <span class="chip chip--sm" data-i18n="skill.code.level">入门</span>
+          </div>
+          <div class="card card--pad reveal">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-folder"/></svg>
+              <span data-i18n="skill.web.title">网页制作</span>
+            </h3>
+            <p class="muted" data-i18n="skill.web.desc">这个网站就是练习：布局、配色、深浅色切换都自己写，边做边改。</p>
+            <span class="chip chip--sm" data-i18n="skill.web.level">学习中</span>
+          </div>
+          <div class="card card--pad reveal">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-spark"/></svg>
+              <span data-i18n="skill.llm.title">大模型工具</span>
+            </h3>
+            <p class="muted" data-i18n="skill.llm.desc">用 AI 查资料、整理笔记、写小脚本，也在慢慢学怎么写出更好的提示词。</p>
+            <span class="chip chip--sm" data-i18n="skill.llm.level">常用</span>
+          </div>
+          <div class="card card--pad reveal">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-phone"/></svg>
+              <span data-i18n="skill.android.title">安卓折腾</span>
+            </h3>
+            <p class="muted" data-i18n="skill.android.desc">刷机、系统移植都爱折腾，想用模型给骁龙 835 这类老机型续上新系统。</p>
+            <span class="chip chip--sm" data-i18n="skill.android.level">折腾中</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="section__head reveal">
+          <h2 data-i18n="contact.title">联系我</h2>
+          <p data-i18n="contact.sub">航空、航天、铁路、大模型、安卓，都可以聊。</p>
+        </div>
+        <div class="card card--pad contact reveal">
+          <div class="contact__text">
+            <h3 class="card__title">
+              <svg class="icon"><use href="#i-mail"/></svg>
+              <span data-i18n="contact.card.title">想聊点什么？</span>
+            </h3>
+            <p class="muted" data-i18n="contact.card.desc">网站还在持续更新，欢迎来串门。先把本站地址和个人域名复制走吧。</p>
+          </div>
+          <div class="contact__actions">
+            <button class="btn btn--accent" type="button" data-copy="page" data-toast="本站地址已复制" data-i18n-toast="toast.page">
+              <svg class="icon"><use href="#i-copy"/></svg>
+              <span data-i18n="contact.copy.page">复制本站网址</span>
+            </button>
+            <button class="btn" type="button" data-copy="com.zhongling.me" data-toast="域名已复制：com.zhongling.me" data-i18n-toast="toast.domain">
+              <svg class="icon"><use href="#i-globe"/></svg>
+              <span data-i18n="contact.copy.domain">复制域名</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid-2 contact-grid">
+          <div class="card card--pad contact-link reveal">
+            <h4><svg class="icon"><use href="#i-pin"/></svg><span data-i18n="contact.city.title">城市</span></h4>
+            <span class="muted" data-i18n="contact.city.value">南京 · 在读技校</span>
+          </div>
+          <a class="card card--pad contact-link reveal" href="https://github.com/beihai000503" target="_blank" rel="noopener noreferrer">
+            <h4><svg class="icon"><use href="#i-github"/></svg><span data-i18n="contact.github.title">GitHub</span></h4>
+            <span class="muted">@beihai000503</span>
+            <span class="chip chip--sm" data-i18n="contact.github.chip">打开主页</span>
+          </a>
+          <div class="card card--pad contact-link reveal">
+            <h4><svg class="icon"><use href="#i-globe"/></svg><span data-i18n="contact.domain.title">个人域名</span></h4>
+            <span class="muted">com.zhongling.me</span>
+            <span class="chip chip--sm" data-i18n="contact.domain.chip">规划中</span>
+          </div>
+          <div class="card card--pad contact-link reveal">
+            <h4><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="contact.interests.title">兴趣方向</span></h4>
+            <span class="muted" data-i18n="contact.interests.value">航空 · 航天 · 铁路 · 大模型 · 安卓</span>
+          </div>
+          <a class="card card--pad contact-link reveal" href="https://www.coolapk.com/u/34699754" target="_blank" rel="noopener noreferrer">
+            <h4><svg class="icon" style="color:#32CD32"><use href="#i-coolapk"/></svg><span data-i18n="contact.coolapk.title">酷安</span></h4>
+            <span class="muted">coolapk.com/u/34699754</span>
+            <span class="chip chip--sm" data-i18n="contact.coolapk.chip">建议用 App 打开</span>
+          </a>
+          <button class="card card--pad contact-link reveal contact-link--btn" type="button" data-open-qr>
+            <h4><svg class="icon" style="color:#12B7F5"><use href="#i-qq"/></svg><span data-i18n="contact.qq.title">QQ</span></h4>
+            <span class="muted" data-i18n="contact.qq.value">2969484559 · 一架钟灵航空</span>
+            <span class="chip chip--sm" data-i18n="contact.qq.chip">点我看二维码</span>
+            <img class="contact-qr" src="assets/qq.jpg" alt="QQ二维码" data-i18n-alt="alt.qr" />
+          </button>
+        </div>
+      </section>
+
+      <div class="lightbox" id="qrLightbox" hidden>
+        <div class="lightbox__mask" data-close-qr></div>
+        <div class="lightbox__panel">
+          <button class="lightbox__close" type="button" data-close-qr aria-label="关闭" data-i18n-aria-label="lightbox.close">×</button>
+          <img src="assets/qq.jpg" alt="QQ二维码" data-i18n-alt="alt.qr" />
+          <p class="muted" data-i18n="lightbox.caption">扫一扫加我好友 · QQ 2969484559</p>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span data-i18n="footer.copyright">© 2026 李頲 · com.zhongling.me</span>
+        <span class="footer__center" data-i18n="footer.org">鐘靈軟體設計局 · 民國115年</span>
+        <span class="footer__meta" data-i18n="footer.built">使用原生 HTML / CSS / JavaScript 構建</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="icon"><use href="#i-copy"/></svg>
+  <span id="toastText" data-i18n="toast.page">已复制</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
